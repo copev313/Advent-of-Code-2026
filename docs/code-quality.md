@@ -29,5 +29,5 @@ cargo test
 ## Tests
 
 - Cover published examples for both parts and meaningful edge cases. Keep tests independent of network access.
-- Place day-specific unit tests alongside the solution, or use integration tests in `tests/` for public shared interfaces.
+- Place unit tests alongside the solution or shared code they exercise.
 - When practical, add regression tests for known answers to the local full input, accounting for its availability in other checkouts.

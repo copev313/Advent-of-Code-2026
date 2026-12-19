@@ -11,7 +11,7 @@ Install Rust and Cargo using [rustup](https://rustup.rs/), then run `cargo test`
 - `src/` contains shared puzzle helpers.
 - `solutions/` contains one Rust binary per day, with both puzzle parts together.
 - `data/dayN/` contains `puzzle.md`, `example.txt`, and the personal `input.txt` for that day.
-- `tests/` contains integration tests; day-specific unit tests can also live alongside solutions.
+- Unit tests live alongside the Rust code they exercise.
 - `docs/` contains project notes and conventions.
 
 ## Starting a day
