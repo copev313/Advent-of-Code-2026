@@ -1,3 +1,5 @@
+article \*[title]{border-bottom:1px dotted #ffff66;}
+
 \--- Day 12: Unfathomable Workshop ---
 ----------
 
@@ -262,8 +264,33 @@ Once you have your fully-expanded map, you need to find the fewest steps require
 
 Start with a recursive deployment of room `T`, perform a total of eight recursive expansions, and then deploy every room on your resulting map in mundane mode. Then, *what is the fewest steps required to get from any empty space in the leftmost column to any empty space in the rightmost column?*
 
-To begin, [get your puzzle input](12/input).
+Your puzzle answer was `904690662860112`.
 
-Answer:
+\--- Part Two ---
+----------
 
-You can also [Shareon [Bluesky](https://bsky.app/intent/compose?text=%22Unfathomable+Workshop%22+%2D+Day+12+%2D+Advent+of+Code+2026+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F12) [Twitter](https://twitter.com/intent/tweet?text=%22Unfathomable+Workshop%22+%2D+Day+12+%2D+Advent+of+Code+2026&url=https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F12&related=ericwastl&hashtags=AdventOfCode) [Mastodon](javascript:void(0);)] this puzzle.
+As you walk through the rooms of the seemingly-endless workshop, you pass Elves working at all sorts of different stations making all sorts of different presents. It's a good thing you got here when you did; many of them really do seem like they're running low on supplies.
+
+The Elves making the drum sets and weather books are almost out of *thunder*.
+
+The Elves making the candles and soaps are short on *petrichor*.
+
+The Elves making the science kits, computers, and magic wands are clearly in need of more *neutrinos*, *magic smoke*, and *pixie dust*.
+
+The Elves making the dice for board games and tabletop role-playing games seem certain that they have no more *quantum uncertainty*.
+
+The Elves making the very cool math and art projects are clearly lacking enough *parabolas* and *pi*.
+
+There is even a group of Elves making fancy sensors, clocks, and memory units out of their limited stash of *time crystals*!
+
+You and the Elves from the train finally reach the receiving department after walking for what feels like forever. As you look around the department, it seems like the one thing they have plenty of is *Christmas magic*. You just need to deliver everything else.
+
+If you like, you can .
+
+Both parts of this puzzle are complete! They provide two gold stars: \*\*
+
+At this point, all that is left is for you to [admire your Advent calendar](/2026).
+
+If you still want to see it, you can [get your puzzle input](12/input).
+
+You can also [Shareon [Bluesky](https://bsky.app/intent/compose?text=I%27ve+completed+%22Unfathomable+Workshop%22+%2D+Day+12+%2D+Advent+of+Code+2026+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F12) [Twitter](https://twitter.com/intent/tweet?text=I%27ve+completed+%22Unfathomable+Workshop%22+%2D+Day+12+%2D+Advent+of+Code+2026&url=https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F12&related=ericwastl&hashtags=AdventOfCode) [Mastodon](javascript:void(0);)] this puzzle.
