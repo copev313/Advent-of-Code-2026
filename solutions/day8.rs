@@ -7,7 +7,7 @@ fn part1(input: &str) -> Result<String, Box<dyn Error>> {
         .next()
         .and_then(|line| line.strip_prefix("Seed: "))
         .ok_or("missing seed")?;
-    if seed.is_empty() || !seed.bytes().all(|b| b.is_ascii_lowercase()) {
+    if seed.len() < 2 || !seed.bytes().all(|b| b.is_ascii_lowercase()) {
         return Err("invalid seed".into());
     }
     let start: usize = lines
@@ -48,7 +48,7 @@ fn part2(input: &str) -> Result<String, Box<dyn Error>> {
         .next()
         .and_then(|line| line.strip_prefix("Seed: "))
         .ok_or("missing seed")?;
-    if seed.is_empty() || !seed.bytes().all(|b| b.is_ascii_lowercase()) {
+    if seed.len() < 2 || !seed.bytes().all(|b| b.is_ascii_lowercase()) {
         return Err("invalid seed".into());
     }
     let start: u128 = lines
@@ -133,5 +133,7 @@ mod tests {
             "abcdea"
         );
         assert!(part1("Seed: abc\nPassword start: 0\nPassword length: 1\n").is_err());
+        assert!(part1("Seed: a\nPassword start: 1\nPassword length: 1\n").is_err());
+        assert!(part2("Seed: a\nPassword start: 1\nPassword length: 1\n").is_err());
     }
 }
