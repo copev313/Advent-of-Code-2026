@@ -40,3 +40,7 @@ path = "solutions/day8.rs"
 [[bin]]
 name = "day9"
 path = "solutions/day9.rs"
+
+[[bin]]
+name = "day11"
+path = "solutions/day11.rs"
