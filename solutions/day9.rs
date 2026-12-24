@@ -4,6 +4,17 @@ use std::error::Error;
 // Directions are up, right, down, left; each trace connects exactly two.
 const SHAPES: [(u8, u64); 6] = [(5, 2), (10, 3), (6, 5), (12, 7), (3, 11), (9, 13)];
 
+fn neighbors(index: usize, width: usize, height: usize) -> [Option<usize>; 4] {
+    let row = index / width;
+    let col = index % width;
+    [
+        row.checked_sub(1).map(|r| r * width + col),
+        (col + 1 < width).then_some(index + 1),
+        (row + 1 < height).then_some(index + width),
+        col.checked_sub(1).map(|c| row * width + c),
+    ]
+}
+
 fn part1(input: &str) -> Result<u64, Box<dyn Error>> {
     let lines: Vec<_> = input.lines().collect();
     let width = lines.first().ok_or("empty board")?.len();
@@ -40,12 +51,8 @@ fn propagate(board: &mut [u8], width: usize, height: usize) -> Result<(), Box<dy
                 if board[index] == 0 {
                     continue;
                 }
-                let neighbors = [
-                    r.checked_sub(1).map(|r| r * width + c),
-                    (c + 1 < width).then_some(r * width + c + 1),
-                    (r + 1 < height).then_some((r + 1) * width + c),
-                    c.checked_sub(1).map(|c| r * width + c),
-                ];
+                let neighbors = neighbors(index, width, height);
+                // A shape survives only if each neighbor can agree on its shared edge.
                 let mut allowed = board[index];
                 for (shape, &(mask, _)) in SHAPES.iter().enumerate() {
                     if allowed & (1 << shape) == 0 {
@@ -113,7 +120,7 @@ fn part2(input: &str, repair: &str) -> Result<u64, Box<dyn Error>> {
     let mut board = Vec::with_capacity(width * height);
     for (source, solution) in original.iter().zip(&fixed) {
         for (before, after) in source.bytes().zip(solution.bytes()) {
-            if before != b'.' && before != after {
+            if (before == b'.' && after == b'#') || (before != b'.' && before != after) {
                 return Err("repair changed a fixed tile".into());
             }
             board.push(match after {
@@ -139,14 +146,7 @@ fn part2(input: &str, repair: &str) -> Result<u64, Box<dyn Error>> {
             continue;
         }
         visited[i] = true;
-        let r = i / width;
-        let c = i % width;
-        let neighbors = [
-            r.checked_sub(1).map(|r| r * width + c),
-            (c + 1 < width).then_some(r * width + c + 1),
-            (r + 1 < height).then_some((r + 1) * width + c),
-            c.checked_sub(1).map(|c| r * width + c),
-        ];
+        let neighbors = neighbors(i, width, height);
         let mask = SHAPES[board[i].trailing_zeros() as usize].0;
         for (direction, neighbor) in neighbors.into_iter().enumerate() {
             if mask & (1 << direction) == 0 {
@@ -192,6 +192,7 @@ mod tests {
             662985
         );
         assert!(part2("...#...\n...#...", "F-7#F-7\nL-J#L-J").is_err());
+        assert!(part2("...\n...\n...", "F-7\n|#|\nL-J").is_err());
         assert!(part2("F-7\n|#|\nL-J", "F-7\n|#|\nL-7").is_err());
         assert_eq!(
             part2(
